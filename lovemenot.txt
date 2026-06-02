@@ -1,0 +1,53 @@
+LoveMeNot Project - ESP32 + OLED Test
+=======================================
+
+HARDWARE:
+- ESP32 DevKit
+- OLEDQT 0.96 0D (128x64, I2C, SSD1306)
+- DN01286401W30P095-A (128x64, I2C, SSD1306)
+- USB cable
+
+WIRING (same for both screens):
+  OLED Pin  ->  ESP32 Pin
+  ---------     ---------
+  VCC       ->  3.3V
+  GND       ->  GND
+  SDA       ->  GPIO 21
+  SCL       ->  GPIO 22
+
+SETUP STEPS:
+1. Install PlatformIO extension in VS Code/Kiro
+   - Go to Extensions (Ctrl+Shift+X)
+   - Search "PlatformIO IDE"
+   - Install it and restart
+
+2. Open this folder as a PlatformIO project
+   - PlatformIO should auto-detect platformio.ini
+
+3. Connect ESP32 via USB
+
+4. Build & Upload:
+   - Click the checkmark (✓) icon in the bottom toolbar to BUILD
+   - Click the arrow (→) icon to UPLOAD to ESP32
+   - Click the plug icon to open SERIAL MONITOR (115200 baud)
+
+5. If upload fails:
+   - Hold the BOOT button on ESP32 while uploading
+   - Make sure the correct COM port is selected
+   - Install CP2102 or CH340 USB driver if ESP32 not detected
+
+TROUBLESHOOTING:
+- If OLED doesn't show anything:
+  * Check wiring (especially SDA/SCL not swapped)
+  * Open Serial Monitor - it will show I2C scan results
+  * Try changing OLED_ADDRESS from 0x3C to 0x3D in main.cpp
+  * Make sure VCC is connected to 3.3V (not 5V, though most tolerate it)
+
+- If ESP32 not detected on USB:
+  * Try a different USB cable (some are charge-only)
+  * Install driver: CP2102 or CH340 depending on your board
+
+NOTES:
+- Both screens are likely SSD1306 128x64 I2C displays
+- They can run simultaneously if they have different addresses
+  (one at 0x3C, one at 0x3D - some have address jumpers on the back)
